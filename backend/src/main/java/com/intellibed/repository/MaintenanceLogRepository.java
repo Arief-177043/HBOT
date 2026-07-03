@@ -1,0 +1,14 @@
+package com.intellibed.repository;
+
+import com.intellibed.entity.MaintenanceLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public interface MaintenanceLogRepository extends JpaRepository<MaintenanceLog, UUID> {
+    List<MaintenanceLog> findByBedIdOrderByStartedAtDesc(UUID bedId);
+    List<MaintenanceLog> findByCompletedFalse();
+}

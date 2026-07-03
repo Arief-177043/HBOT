@@ -1,0 +1,11 @@
+package com.intellibed.enums;
+
+public enum NotificationType {
+    BED_AVAILABLE,
+    RESERVATION_EXPIRING,
+    EMERGENCY_SURGE,
+    CLEANING_COMPLETE,
+    MAINTENANCE_COMPLETE,
+    WAITING_PATIENT_ALLOCATED,
+    GENERAL
+}

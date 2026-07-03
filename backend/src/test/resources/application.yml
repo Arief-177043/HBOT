@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:intellibed_test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+intellibed:
+  jwt:
+    secret: TestSecretKeyForJWTTokenGenerationMustBe256BitsLongForTestingPurposesOnly
+    expiration-ms: 3600000
+  reservation:
+    expiry-minutes: 120
+  cors:
+    allowed-origins: http://localhost:5173

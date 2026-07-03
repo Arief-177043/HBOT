@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: intellibed-ai
+  datasource:
+    url: jdbc:postgresql://localhost:5432/intellibed
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+intellibed:
+  jwt:
+    secret: IntelliBedAISecretKeyForJWTTokenGenerationMustBe256BitsLong2024HealthcarePlatform
+    expiration-ms: 3600000
+  reservation:
+    expiry-minutes: 120
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.intellibed: INFO
+    org.springframework.security: WARN
